@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>高量採集器流率驗算助手 V7.7</title>
+<title>高量採集器流率驗算助手 V7.8.1</title>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <style>
 :root{
@@ -287,11 +287,22 @@ summary{font-weight:800;cursor:pointer}
   .results-row .flow-cell{min-height:64px}
 }
 
+
+/* V7.8.1: presentation only */
+:root{--bg:#edf3f5;--input:#edf5e5;--grid:#d4dfe3;--accent:#17694f;--blue:#285c99;--line:#d6e1e5}
+body{background:linear-gradient(160deg,#e4efed 0%,#f4f7fa 55%,#edf3f5 100%);min-height:100vh;padding-bottom:150px}
+.wrap{padding:14px 12px}.top{padding:10px 2px 16px;gap:8px}.top h1{font-size:20px;color:#183d3a}.ver{font-weight:700;text-align:right}
+.panel,.excel-form,.time-box{border-radius:16px;box-shadow:0 3px 12px #183d3a0a;border:1px solid var(--line)}
+.flow-title{background:#235a50;color:white;padding:12px 14px;border:0;letter-spacing:1px}.flow-subtitle{background:#f1f5f5;padding:7px;color:#52666a}
+.flow-cell{min-height:72px;padding:8px}.flow-label{font-size:12px;font-weight:650}.flow-cell input{font-variant-numeric:tabular-nums}.flow-result{font-variant-numeric:tabular-nums;color:#204d83}.result-cell{background:#e4efff}.fixed-cell{background:#edf0f3}.fixed-cell input{background:transparent;color:#263740;cursor:text}.flow-result.pass{color:#13704d}.flow-result.fail{color:#b42318}.result-cell:has(.pass){background:#e1f3e8}.result-cell:has(.fail){background:#fce8e6}
+.legend{display:flex;flex-wrap:wrap;gap:7px 12px;font-size:11px;color:#42565d;margin:0 0 12px;justify-content:center}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:12px;height:12px;border-radius:4px;border:1px solid #cbd6dc;display:inline-block}
+.sheet-title{color:#234a47;margin:18px 0 10px}.sticky-actions{box-shadow:0 -4px 18px #183d3a0d}.mail-panel{max-width:596px;margin:0 auto 96px!important;width:calc(100% - 24px)}button{border-radius:12px}input:focus,select:focus{outline:2px solid #478b77;outline-offset:-2px}button:active{transform:translateY(1px)}
+@media(max-width:430px){.top h1{font-size:17px}.flow-label{font-size:11px}.flow-cell{padding:6px 4px;min-height:65px}.flow-result{font-size:19px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><h1>高量採集器流率驗算助手</h1><div class="ver">V7.7｜Vn 小數一位版</div></div>
+  <div class="top"><h1>高量採集器流率驗算助手</h1><div class="ver">V7.8.1｜浮子預設可修改版</div></div>
 
   <div class="panel">
     <div class="quick-code">
@@ -340,6 +351,7 @@ summary{font-weight:800;cursor:pointer}
   </div>
 
   <div class="sheet-title">粒狀物流率驗算紀錄</div>
+  <div class="legend"><span><i style="background:#edf5e5"></i>手動輸入</span><span><i style="background:#e4efff"></i>計算結果／紙本抄寫</span><span><i style="background:#edf0f3"></i>預設值（可修改）</span></div>
 
   <div class="excel-form excel-flow-block">
     <div class="flow-title">採樣前</div>
@@ -361,19 +373,19 @@ summary{font-weight:800;cursor:pointer}
         <div class="flow-label">水柱壓差 ΔH</div>
         <input id="preDH" inputmode="decimal" enterkeyhint="next" tabindex="6">
       </div>
-      <div class="flow-cell input-cell">
-        <div class="flow-label">浮子流率計讀值 Y</div>
-        <input id="preY" inputmode="decimal" value="1.20" enterkeyhint="next" tabindex="-1">
+      <div class="flow-cell fixed-cell">
+        <div class="flow-label">浮子流率計讀值 Y · 預設 1.20</div>
+        <input aria-label="查核浮子流率計讀值，可修改" id="preY" inputmode="decimal" value="1.20" enterkeyhint="next" tabindex="-1">
       </div>
     </div>
 
     <div class="flow-grid three results-row">
       <div class="flow-cell result-cell">
-        <div class="flow-label">實際流量 Qstd</div>
+        <div class="flow-label">實際流率 Qstd</div>
         <div class="flow-result" id="preQstd">—</div>
       </div>
       <div class="flow-cell result-cell">
-        <div class="flow-label">迴歸流量 Ycal</div>
+        <div class="flow-label">迴歸之流率 Ycal</div>
         <div class="flow-result" id="preYcal">—</div>
       </div>
       <div class="flow-cell result-cell">
@@ -384,7 +396,7 @@ summary{font-weight:800;cursor:pointer}
 
     <div class="flow-grid two">
       <div class="flow-cell input-cell">
-        <div class="flow-label">流率計讀值</div>
+        <div class="flow-label">浮子流率計讀值</div>
         <input id="preMeter" inputmode="decimal" enterkeyhint="next" tabindex="7">
       </div>
       <div class="flow-cell result-cell">
@@ -399,7 +411,7 @@ summary{font-weight:800;cursor:pointer}
 
     <div class="flow-grid two">
       <div class="flow-cell input-cell">
-        <div class="flow-label">流率計讀值</div>
+        <div class="flow-label">浮子流率計讀值</div>
         <input id="postMeter" inputmode="decimal" enterkeyhint="next" tabindex="8">
       </div>
       <div class="flow-cell result-cell">
@@ -425,19 +437,19 @@ summary{font-weight:800;cursor:pointer}
         <div class="flow-label">水柱壓差 ΔH</div>
         <input id="postDH" inputmode="decimal" enterkeyhint="next" tabindex="11">
       </div>
-      <div class="flow-cell input-cell">
-        <div class="flow-label">浮子流率計讀值 Y</div>
-        <input id="postY" inputmode="decimal" value="1.20" enterkeyhint="next" tabindex="-1">
+      <div class="flow-cell fixed-cell">
+        <div class="flow-label">浮子流率計讀值 Y · 預設 1.20</div>
+        <input aria-label="查核浮子流率計讀值，可修改" id="postY" inputmode="decimal" value="1.20" enterkeyhint="next" tabindex="-1">
       </div>
     </div>
 
     <div class="flow-grid three results-row">
       <div class="flow-cell result-cell">
-        <div class="flow-label">實際流量 Qstd</div>
+        <div class="flow-label">實際流率 Qstd</div>
         <div class="flow-result" id="postQstd">—</div>
       </div>
       <div class="flow-cell result-cell">
-        <div class="flow-label">迴歸流量 Ycal</div>
+        <div class="flow-label">迴歸之流率 Ycal</div>
         <div class="flow-result" id="postYcal">—</div>
       </div>
       <div class="flow-cell result-cell">
